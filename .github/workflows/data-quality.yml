@@ -32,4 +32,6 @@ jobs:
           fi
           python -m pip install --upgrade pip pytest
           if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
+          if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
+          if [ -f pyproject.toml ]; then python -m pip install .; fi
           python -m pytest -q tests/data_quality

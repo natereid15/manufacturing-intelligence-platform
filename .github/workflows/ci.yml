@@ -26,6 +26,7 @@ jobs:
           python -m pip install --upgrade pip pytest pytest-cov
           if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
           if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
+          if [ -f pyproject.toml ]; then python -m pip install .; fi
       - name: Run unit tests
         run: |
           set -euo pipefail
@@ -67,6 +68,7 @@ jobs:
           python -m pip install --upgrade pip pytest
           if [ -f requirements.txt ]; then python -m pip install -r requirements.txt; fi
           if [ -f requirements-dev.txt ]; then python -m pip install -r requirements-dev.txt; fi
+          if [ -f pyproject.toml ]; then python -m pip install .; fi
       - name: Run integration tests
         run: |
           if [ ! -d tests/integration ] || ! find tests/integration -type f \
@@ -116,7 +118,7 @@ jobs:
           while IFS= read -r -d '' sql_file; do
             sql_files+=("${sql_file}")
           done < <(find . -type f -name '*.sql' -not -path './.git/*' -print0)
-          sqlfluff lint --dialect ansi "${sql_files[@]}"
+          sqlfluff lint --dialect postgres "${sql_files[@]}"
       - name: Report missing SQL files
         if: hashFiles('**/*.sql') == ''
         run: echo "::notice::No SQL files found; SQL validation is skipped."

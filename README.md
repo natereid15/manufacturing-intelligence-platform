@@ -6,7 +6,7 @@ This repository uses GitHub Actions on free GitHub-hosted Ubuntu runners. The wo
 
 | Workflow | Triggers | Checks |
 | --- | --- | --- |
-| [CI](.github/workflows/ci.yml) | Pushes, pull requests, or manual dispatch | Python unit tests and a 14-day coverage artifact; Ruff lint and formatting; SQLFluff using the ANSI dialect; data-pipeline integration tests from `tests/integration/`; and a Docker build when a root `Dockerfile` exists. |
+| [CI](.github/workflows/ci.yml) | Pushes, pull requests, or manual dispatch | Python unit tests and a 14-day coverage artifact; Ruff lint and formatting; SQLFluff using the PostgreSQL dialect; data-pipeline integration tests from `tests/integration/`; and a Docker build when a root `Dockerfile` exists. |
 | [Security](.github/workflows/security.yml) | Pushes, pull requests, weekly schedule, or manual dispatch | `pip-audit` for Python requirements/`pyproject.toml` dependencies and Gitleaks secret detection over repository history. |
 | [Scheduled data quality](.github/workflows/data-quality.yml) | Daily schedule, pushes, pull requests, or manual dispatch | Runs the project's data-quality tests from `tests/data_quality/` when present. |
 
