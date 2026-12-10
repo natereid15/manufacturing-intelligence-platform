@@ -2,7 +2,7 @@
 
 ## CI/CD automation
 
-This repository uses GitHub Actions on free GitHub-hosted Ubuntu runners. The workflows require no paid infrastructure or repository-specific credentials.
+This repository uses GitHub Actions on free GitHub-hosted Ubuntu runners. The workflows require no paid infrastructure or stored repository credentials. The secret scanner receives GitHub's generated read-only token for pull-request scans, with comments disabled.
 
 | Workflow | Triggers | Checks |
 | --- | --- | --- |
