@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryiq.local/schemas/inventory-v1.json",
+  "title": "FactoryIQ inventory event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "item_id",
+    "category",
+    "quantity",
+    "reorder_level",
+    "unit_cost"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"const": "1.0"},
+    "item_id": {"type": "string", "minLength": 1},
+    "category": {"enum": ["raw_material", "work_in_progress", "finished_good"]},
+    "quantity": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000},
+    "reorder_level": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000},
+    "unit_cost": {"type": ["number", "null"], "minimum": 0, "maximum": 1000000}
+  }
+}

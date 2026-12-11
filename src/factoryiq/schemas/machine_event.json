@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryiq.local/schemas/machine-event-v1.json",
+  "title": "FactoryIQ machine event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "machine_id",
+    "line_id",
+    "status",
+    "event_interval_seconds",
+    "units_produced",
+    "good_units",
+    "cycle_time_seconds",
+    "stop_reason",
+    "product_id"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"const": "1.0"},
+    "machine_id": {"type": "string", "minLength": 1},
+    "line_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["running", "idle", "stopped", "maintenance"]},
+    "event_interval_seconds": {"type": "number", "minimum": 1, "maximum": 3600},
+    "units_produced": {"type": ["integer", "null"], "minimum": 0, "maximum": 50},
+    "good_units": {"type": ["integer", "null"], "minimum": 0, "maximum": 50},
+    "cycle_time_seconds": {"type": ["number", "null"], "minimum": 0, "maximum": 3600},
+    "stop_reason": {"type": ["string", "null"]},
+    "product_id": {"type": "string", "minLength": 1}
+  }
+}

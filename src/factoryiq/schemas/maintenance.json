@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryiq.local/schemas/maintenance-v1.json",
+  "title": "FactoryIQ maintenance event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "work_order_id",
+    "machine_id",
+    "maintenance_type",
+    "status",
+    "labor_hours",
+    "parts_cost",
+    "failure_code"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"const": "1.0"},
+    "work_order_id": {"type": "string", "minLength": 1},
+    "machine_id": {"type": "string", "minLength": 1},
+    "maintenance_type": {"enum": ["scheduled", "unplanned"]},
+    "status": {"enum": ["open", "completed"]},
+    "labor_hours": {"type": ["number", "null"], "minimum": 0, "maximum": 10000},
+    "parts_cost": {"type": ["number", "null"], "minimum": 0, "maximum": 10000000},
+    "failure_code": {"type": ["string", "null"]}
+  }
+}

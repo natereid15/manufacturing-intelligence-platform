@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryiq.local/schemas/sensor-v1.json",
+  "title": "FactoryIQ sensor event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "machine_id",
+    "line_id",
+    "temperature_c",
+    "vibration_mm_s",
+    "pressure_bar",
+    "rpm",
+    "power_kw"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"const": "1.0"},
+    "machine_id": {"type": "string", "minLength": 1},
+    "line_id": {"type": "string", "minLength": 1},
+    "temperature_c": {"type": ["number", "null"], "minimum": -40, "maximum": 125},
+    "vibration_mm_s": {"type": ["number", "null"], "minimum": 0, "maximum": 50},
+    "pressure_bar": {"type": ["number", "null"], "minimum": 0, "maximum": 30},
+    "rpm": {"type": ["integer", "null"], "minimum": 0, "maximum": 6000},
+    "power_kw": {"type": ["number", "null"], "minimum": 0, "maximum": 500}
+  }
+}

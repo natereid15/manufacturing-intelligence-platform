@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://factoryiq.local/schemas/quality-v1.json",
+  "title": "FactoryIQ quality event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_time",
+    "schema_version",
+    "inspection_id",
+    "machine_id",
+    "line_id",
+    "product_id",
+    "units_inspected",
+    "defects_count",
+    "defect_type",
+    "disposition"
+  ],
+  "properties": {
+    "event_id": {"type": "string", "minLength": 1},
+    "event_time": {"type": "string", "format": "date-time"},
+    "schema_version": {"const": "1.0"},
+    "inspection_id": {"type": "string", "minLength": 1},
+    "machine_id": {"type": "string", "minLength": 1},
+    "line_id": {"type": "string", "minLength": 1},
+    "product_id": {"type": "string", "minLength": 1},
+    "units_inspected": {"type": ["integer", "null"], "minimum": 1, "maximum": 100000},
+    "defects_count": {"type": ["integer", "null"], "minimum": 0, "maximum": 100000},
+    "defect_type": {"type": ["string", "null"]},
+    "disposition": {"enum": ["accepted", "rework", "scrap"]}
+  }
+}

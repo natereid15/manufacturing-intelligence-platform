@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factoryiq"
+version = "0.1.0"
+description = "Local-first real-time manufacturing intelligence platform"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "confluent-kafka>=2.6,<3.0",
+    "jsonschema[format]>=4.22,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<9.0",
+    "ruff>=0.9,<1.0",
+]
+streaming = [
+    "pyspark>=4.0,<5.0",
+    "psycopg[binary]>=3.2,<4.0",
+]
+batch = [
+    "pyarrow>=18.0,<21.0",
+    "psycopg[binary]>=3.2,<4.0",
+]
+ml = [
+    "joblib>=1.4,<2.0",
+    "numpy>=1.26,<3.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "scikit-learn>=1.6,<2.0",
+]
+dashboard = [
+    "pandas>=2.2,<4.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "streamlit>=1.40,<2.0",
+]
+assistant = [
+    "anthropic>=0.45,<1.0",
+    "psycopg[binary]>=3.2,<4.0",
+    "sqlglot>=26,<31",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+factoryiq = ["schemas/*.json"]
+
+[project.scripts]
+factoryiq-produce = "factoryiq.producers.cli:main"
+factoryiq-stream = "factoryiq.streaming.job:main"
+factoryiq-batch = "factoryiq.batch.cli:main"
+factoryiq-ml = "factoryiq.ml.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
